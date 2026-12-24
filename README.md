@@ -10,16 +10,9 @@ SYNOPSIS
 
 ```raku
 use Math::Libgsl::Series;
-```
 
-SYNOPSIS
-========
-
-```raku
-use Math::Libgsl::Series;
-
-my Math::Libgsl::Series $s .= new: N;
 constant \N = 20;
+my Math::Libgsl::Series $s .= new: N;
 my @array := Array[Num].new;
 (^N).map: -> $n { my $np1 = $n + 1e0; @array[$n] = 1e0 / ($np1 * $np1) }
 my ($sum, $err) = $s.levin-accel: @array;
@@ -80,6 +73,11 @@ AUTHOR
 ======
 
 Fernando Santagata <nando.santagata@gmail.com>
+
+CREDITS
+=======
+
+Many to zjmarlow for helping support the MacOS.
 
 COPYRIGHT AND LICENSE
 =====================
