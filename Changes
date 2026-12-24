@@ -1,6 +1,8 @@
 Revision history for Math-Libgsl-Series
 
 {{$NEXT}}
+
+0.0.2  2026-12-24T13:17:44Z
     - Add support for MacOS
 
 0.0.1  2022-12-08T12:33:01+01:00
