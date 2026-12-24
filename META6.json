@@ -6,7 +6,7 @@
   "build-depends": [
   ],
   "depends": [
-    "Math::Libgsl::Constants"
+    "Math::Libgsl::Constants:ver<0.0.14+>"
   ],
   "description": "An interface to libgsl, the Gnu Scientific Library - Series Acceleration",
   "license": "Artistic-2.0",
