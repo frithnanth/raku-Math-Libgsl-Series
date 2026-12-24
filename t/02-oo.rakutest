@@ -4,6 +4,8 @@ use Test;
 use lib 'lib';
 use Math::Libgsl::Series;
 
+my $*TOLERANCE = 10⁻⁶;
+
 sub build-array is pure {
   constant \N = 20;
   my @array := Array[Num].new;

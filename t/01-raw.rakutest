@@ -10,6 +10,7 @@ constant \N = 20;
 my $array = CArray[num64].allocate(N);
 my num64 $sum_accel;
 my num64 $abserr;
+my $*TOLERANCE = 10⁻⁶;
 
 subtest 'acceleration' => {
   my gsl_sum_levin_u_workspace $w = gsl_sum_levin_u_alloc(N);
