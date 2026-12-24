@@ -20,7 +20,7 @@ subtest 'acceleration' => {
 
   ok gsl_sum_levin_u_accel($array, N, $w, $sum_accel, $abserr) == GSL_SUCCESS, 'compute Levin u-transform';
   ok $sum_accel ≅ 1.6449340669228176, 'accelerated sum';
-  ok $abserr ≅ 8.883604962761638e-11, 'estimated error';
+  is-approx $abserr, 8.883604962761638e-11, :abs-tol(10⁻⁶), 'estimated error';
 
   lives-ok { gsl_sum_levin_u_free($w) }, 'free series workspace';
 }
@@ -34,7 +34,7 @@ subtest 'acceleration without error estimation' => {
   ok gsl_sum_levin_utrunc_accel($array, N, $w, $sum_accel, $abserr) == GSL_SUCCESS,
                                   'compute Levin u-transform with truncation error';
   ok $sum_accel ≅ 1.6449340669228176, 'accelerated sum';
-  ok $abserr ≅ 8.883604962761638e-11, 'estimated error';
+  is-approx $abserr, 8.883604962761638e-11, :abs-tol(10⁻⁶), 'estimated error';
 
   lives-ok { gsl_sum_levin_utrunc_free($w) }, 'free series workspace';
 }

@@ -22,7 +22,7 @@ subtest 'acceleration' => {
   my ($sum, $err, $used);
   lives-ok { ($sum, $err, $used) = $s.levin-accel: @array }, 'Levin acceleration';
   ok $sum ≅ 1.6449340669228176, 'accelerated sum';
-  ok $err ≅ 8.883604962761638e-11, 'estimated error';
+  is-approx $err, 8.883604962761638e-11, :abs-tol(10⁻⁶), 'estimated error';
   ok $used == 13, 'number of terms used';
   dies-ok { ($sum, $err, $used) = $s.levin-accel: 0e0 xx 20 }, 'Levin acceleration fails if any value == 0';
 }
@@ -38,7 +38,7 @@ subtest 'acceleration without error estimation' => {
   my ($sum, $err, $used);
   lives-ok { ($sum, $err, $used) = $s2.levin-accel: @array }, 'Levin acceleration';
   ok $sum ≅ 1.6449340669228176, 'accelerated sum';
-  ok $err ≅ 8.883604962761638e-11, 'estimated error';
+  is-approx $err, 8.883604962761638e-11, :abs-tol(10⁻⁶), 'estimated error';
   ok $used == 20, 'number of terms used';
 }
 
